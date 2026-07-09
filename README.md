@@ -3,8 +3,9 @@ A lightweight task management web application built with Flask, featuring user a
 This project represents a complete end‑to‑end web app: backend, frontend, database, sessions, validation, and responsive design.
 
 
+
 ✨ Features
-User Registration & Login
+User Registration \& Login
 
 Form field persistence on validation errors
 
@@ -80,15 +81,19 @@ Clean and minimal — migrations and instance folders removed for GitHub.
 Install dependencies:
 
 
+
 pip install -r requirements.txt
 Start the app:
+
 
 
 python run.py
 Open in browser:
 
 
+
 http://127.0.0.1:5000
+
 
 
 🎯 Purpose of the Project
@@ -109,6 +114,7 @@ clean UI/UX
 real-world project structure
 
 
+
 📎 Future Improvements (optional)
 Dark/Light theme
 
@@ -121,3 +127,32 @@ Avatar upload with cropper
 REST API version
 
 Deployment to Render/Railway/VPS
+
+
+
+
+
+
+
+\## 📸 Screenshots
+
+
+
+!\[Login](screenshots/login.png)
+
+!\[Register](screenshots/register.png)
+
+!\[Index](screenshots/index.png)
+
+!\[Profile](screenshots/profile.png)
+
+!\[Profile modal](screenshots/profile\_modal.png)
+
+!\[Change profile modal](screenshots/change\_profile\_modal.png)
+
+!\[Change password modal](screenshots/change\_password\_modal.png)
+
+
+
+
+
