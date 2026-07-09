@@ -121,21 +121,25 @@ Deployment to Render/Railway/VPS
 
 
 
-\## 📸 Screenshots
+## 📸 Screenshots
 
+### Login
+![Login](screenshots/login.png)
 
+### Register
+![Register](screenshots/register.png)
 
-!\[Login](screenshots/login.png)
+### Index
+![Index](screenshots/index.png)
 
-!\[Register](screenshots/register.png)
+### Profile
+![Profile](screenshots/profile.png)
 
-!\[Index](screenshots/index.png)
+### Profile Modal
+![Profile modal](screenshots/profile_modal.png)
 
-!\[Profile](screenshots/profile.png)
+### Change Profile Modal
+![Change profile modal](screenshots/change_profile_modal.png)
 
-!\[Profile modal](screenshots/profile\_modal.png)
-
-!\[Change profile modal](screenshots/change\_profile\_modal.png)
-
-!\[Change password modal](screenshots/change\_password\_modal.png)
-
+### Change Password Modal
+![Change password modal](screenshots/change_password_modal.png)
