@@ -62,19 +62,6 @@ SQLite (default)
 
 
 
-📂 Project Structure
-
-ToDo-list/
-│   requirements.txt
-│   run.py
-│
-├───app
-│   ├───models
-│   ├───routes
-│   ├───static
-│   └───templates
-Clean and minimal — migrations and instance folders removed for GitHub.
-
 
 
 🚀 How to Run
@@ -151,8 +138,4 @@ Deployment to Render/Railway/VPS
 !\[Change profile modal](screenshots/change\_profile\_modal.png)
 
 !\[Change password modal](screenshots/change\_password\_modal.png)
-
-
-
-
 
