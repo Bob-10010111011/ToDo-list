@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index Page</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon1.png') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}?v=999">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+</head>
+
+
+
+<body>
+    <div class="top-bar">
+        <h2 class="app-title">ToDo</h2>
+
+        <div class="top-buttons">
+            <img src="/static/images/default_avatar.png" class="top-avatar" title="Profile">
+            <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
+        </div>
+
+    </div>
+
+
+    <div id="modal-overlay"></div>
+
+    <div id="modal-profile" class="modal">
+        <div class="modal-content">
+
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <button id="modal-profile-close" class="close-btn">✕</button>
+            </div>
+
+            <img src="{{ user.avatar_path or url_for('static', filename='images/default_avatar.png') }}" class="profile-avatar">
+
+            <p><strong>First name:</strong> {{ user.first_name }}</p>
+            <p><strong>Last name:</strong> {{ user.last_name }}</p>
+            <p><strong>Email(phone number):</strong> {{ user.email }}</p>
+            <p><strong>Date of registration:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+
+
+            <button id="open-edit-modal" class="add-btn">Change profile</button>
+
+        </div>
+    </div>
+
+
+
+    <div id="modal-profile-edit" class="modal">
+        <div class="modal-content">
+            <button id="modal-edit-close" class="close-btn">✕</button>
+
+            <form action="{{ url_for('profile.profile_update') }}" method="POST" enctype="multipart/form-data">
+
+                <label>New first name:</label>
+                <input type="text" name="first_name">
+
+                <label for="last_name">New last name</label>
+                <input type="text" name="last_name">
+
+                <label for="avatar">New avatar</label>
+                <input type="file" name="avatar">
+
+
+                <button type="submit" class="save-btn">Save changes</button>
+
+                <button type="button" id="open-change-password" class="change-password-btn">Change password</button>
+
+                <button type="button" id="open-delete-profile" class="delete-profile-btn">Delete profile</button>
+
+            </form>
+        </div>
+    </div>
+
+
+
+
+    <div id="modal-confirm-delete" class="modal">
+        <div class="modal-content">
+            <h2>Delete profile?</h2>
+            <p>This action cannot be undone.</p>
+
+            <button id="confirm-delete-btn" class="delete-profile-btn">Yes, delete</button>
+            <button id="cancel-delete-btn" class="save-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="modal-change-password" class="modal">
+        <div class="modal-content">
+            <h2>Changing password</h2>
+            <p>This action cannot be undone.</p>
+
+            <form id="password-form" method="POST" action="{{ url_for('profile.change_password') }}">
+
+                <div class="password-field">
+                    <input type="password" name="old_password" placeholder="Old password" required="required">
+                    <span class="toggle-eye">👁️</span>
+                </div>
+
+                <div class="password-field">
+                    <input type="password" name="new_password" placeholder="New password" required="required">
+                    <span class="toggle-eye">👁️</span>
+                </div>
+
+                <div class="password-field">
+                    <input type="password" name="confirm_new" placeholder="Confirm new password" required="required">
+                    <span class="toggle-eye">👁️</span>
+                </div>
+
+                <input type="submit" value="Change" class="add-btn"><br>
+                <button type="button" id="cancel-change-password" class="save-btn">Cancel</button>
+            </form>
+
+        </div>
+    </div>
+
+
+
+
+    <div class="container">
+        <h1>Task list</h1><br>
+        <div class="counter">
+              <span class="total">Total: {{ total }}</span>
+              <span class="done">Done: {{ done }}</span>
+              <span class="active">Active: {{ active }}</span>
+        </div>
+
+
+        <form method="POST" action="{{ url_for('todo.add_task') }}">
+            <input type="text" name="task" placeholder="Task" required="required"><br>
+            <input type="submit" value="Add Task" class="add-btn">
+        </form><br>
+
+
+        <form method="GET">
+            <select name="filter" onchange="this.form.submit()">
+                <option value="All" {{ 'selected' if request.args.get('filter') == 'All' else '' }}>All</option>
+                <option value="Active" {{ 'selected' if request.args.get('filter') == 'Active' else '' }}>Active</option>
+                <option value="Done" {{ 'selected' if request.args.get('filter') == 'Done' else '' }}>Done</option>
+            </select>
+        </form>
+
+
+        <ul>
+            {% for t in tasks %}
+                <li>
+                    {% if t.done %}
+                        <s class="task-text">{{ t.text }}</s>
+                    {% else %}
+                        <span class="task-text">{{ t.text }}</span>
+                    {% endif %}
+
+                    <div class="task-actions">
+                        <form method="GET" action="{{ url_for('todo.toggle_task', id=t.id) }}">
+                            <button class="change-btn" title="Done/Undone">✔</button>
+                        </form>
+
+                        <form method="POST" action="{{ url_for('todo.delete_task', id=t.id) }}">
+                            <input type="hidden" name="filter" value="{{ request.args.get('filter') }}">
+                            <button class="delete-btn" title="Delete task">🗑️</button>
+                        </form>
+
+                        <button class="edit-btn" data-id="{{ t.id }}" data-text="{{ t.text }}" title="Edit task">✏️</button>
+
+                    </div>
+
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div id="modal-edit" class="modal">
+        <div class="modal-content">
+            <h2>Edit Task</h2>
+
+            <form method="POST" action="" id="edit-form">
+                <input type="text" name="text" id="edit-text">
+                <button type="submit" class="save-btn">Save</button>
+            </form>
+
+            <button id="modal-edit-close">✖</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    <script>
+        const DELETE_PROFILE_URL = "{{ url_for('profile.delete_profile') }}";
+    </script>
+
+
+</body>
+</html>

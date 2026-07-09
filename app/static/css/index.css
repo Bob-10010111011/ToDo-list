@@ -1,0 +1,723 @@
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+body {
+    font-family: 'Orbitron', 'Exo 2', sans-serif;
+    background: url('/static/images/bg_index.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 40px 0;
+}
+
+/* ============================
+   MAIN CONTAINER
+   ============================ */
+
+.container {
+    margin-top: 90px;
+    backdrop-filter: blur(16px);
+    background: rgba(10, 20, 40, 0.75);
+    border-radius: 12px;
+    padding: 25px 40px;
+    margin: 60px auto;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 0 25px rgba(94, 124, 214, 0.4);
+    border: 1px solid rgba(94, 124, 214, 0.3);
+}
+
+.container input[type="text"] {
+    font-family: 'Times New Roman', sans-serif;
+    font-size: 24px;
+    background: rgba(255,255,255,0.1);
+    color: #EAF1FF;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.container input[type="text"]:focus {
+    border-color: #5E7CD6;
+    box-shadow: 0 0 6px rgba(94,124,214,0.5);
+    outline: none;
+}
+
+.container select {
+    width: 10%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #EAF1FF;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-sizing: border-box;
+}
+
+.container select:focus {
+    border-color: #5E7CD6;
+    box-shadow: 0 0 6px rgba(94,124,214,0.5);
+    outline: none;
+}
+
+.container select option {
+    background: rgba(10, 20, 40, 0.9);
+    color: #EAF1FF;
+}
+
+.container select option:hover {
+    background: rgba(30, 60, 120, 0.9);
+}
+
+/* ============================
+   TOP BAR
+   ============================ */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: calc(100% - 50px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    background: rgba(10, 20, 40, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(94,124,214,0.5);
+    z-index: 1000;
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #E2EFFF;
+    letter-spacing: 1.2px;
+    text-shadow:
+        0 0 6px rgba(94,124,214,0.7),
+        0 0 12px rgba(94,124,214,0.5);
+    margin: 0;
+}
+
+.top-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.top-buttons a {
+    display: flex;
+    align-items: center;
+}
+
+.top-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(94,124,214,0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 14px rgba(94,124,214,0.8);
+}
+
+/* ============================
+   BUTTONS
+   ============================ */
+
+button,
+input[type="submit"] {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 15px;
+}
+
+.logout-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(135deg, #5E7CD6, #3E518C);
+    color: white;
+    box-shadow: 0 0 10px rgba(94, 124, 214, 0.5);
+    letter-spacing: 0.5px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #3E518C;
+    transform: scale(1.03);
+}
+
+.add-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #5E7CD6, #3E518C);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(94, 124, 214, 0.5);
+    transition: transform 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.add-btn:hover {
+    background: #3E518C;
+    transform: scale(1.03);
+}
+
+.change-btn {
+    background: #7FA67E;
+    color: white;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.change-btn:hover {
+    background: #2DC244;
+    color: white;
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    background: #7FA67E;
+    color: #C70205;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #C70205;
+    color: white;
+    transform: scale(1.1);
+}
+
+.edit-btn {
+    background: #7FA67E;
+    color: #EAF1FF;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.edit-btn:hover {
+    background: #2DC244;
+    transform: scale(1.1);
+}
+
+/* ============================
+   TASK LIST
+   ============================ */
+
+input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #2196F3;
+    box-shadow: 0 0 5px rgba(33,150,243,0.3);
+    outline: none;
+}
+
+select {
+    width: auto;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #2196F3;
+    box-shadow: 0 0 5px rgba(33,150,243,0.3);
+    outline: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #E2EFFF;
+    text-shadow: 0 0 6px rgba(94,124,214,0.5);
+    transition: transform 0.2s ease, color 0.3s ease;
+}
+
+li:hover {
+    transform: scale(1.02);
+    color: #9BB4FF;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+li s {
+    color: rgba(180, 200, 255, 0.5);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #00BFFF;
+    text-shadow:
+        0 0 6px rgba(0, 191, 255, 0.5),
+        0 0 12px rgba(0, 191, 255, 0.4);
+}
+
+.counter {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 10px rgba(94,124,214,0.5);
+    color: #E2EFFF;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #E2EFFF;
+    margin-bottom: 25px;
+    letter-spacing: 1.5px;
+    text-shadow:
+        0 0 6px rgba(94,124,214,0.9),
+        0 0 12px rgba(94,124,214,0.5),
+        0 0 20px rgba(94,124,214,0.6);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: transform 0.2s ease, text-shadow 0.3s ease;
+}
+
+h1:hover {
+    transform: scale(1.03);
+    text-shadow:
+        0 0 10px rgba(94,124,214,0.9),
+        0 0 18px rgba(94,124,214,0.7),
+        0 0 28px rgba(94,124,214,0.5);
+}
+
+li, h1, .counter span {
+    color: #EAF1FF;
+    text-shadow: 0 0 8px rgba(94,124,214,0.8);
+}
+
+/* ============================
+   FLASH MESSAGES
+   ============================ */
+
+.flash-messages {
+    margin-bottom: 15px;
+}
+
+.flash {
+    background: #ff4d4d;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* ============================
+   TASK TEXT WRAP
+   ============================ */
+
+li span,
+li s {
+    max-width: 70%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.task-text {
+    max-width: 70%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    display: inline-block;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+/* ============================
+   PROFILE MODAL (VIEW)
+   ============================ */
+
+#modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 900;
+}
+
+#modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#modal-profile {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(10, 20, 40, 0.95);
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 0 25px rgba(94,124,214,0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 1000;
+    color: #EAF1FF;
+}
+
+#modal-profile.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 15px rgba(94,124,214,0.7);
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* ============================
+   UNIVERSAL CLOSE BUTTON
+   ============================ */
+
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(45%, -45%);
+    background: none;
+    border: none;
+    color: #E2EFFF;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #9BB4FF;
+}
+
+/* ============================
+   PROFILE EDIT MODAL INPUTS
+   ============================ */
+
+#modal-profile-edit input[type="text"],
+#modal-profile-edit input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #EAF1FF;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#modal-profile-edit input[type="text"]:focus,
+#modal-profile-edit input[type="file"]:focus {
+    border-color: #5E7CD6;
+    box-shadow: 0 0 6px rgba(94,124,214,0.5);
+    outline: none;
+}
+
+#modal-profile-edit label {
+    color: #EAF1FF;
+    margin-top: 10px;
+    display: block;
+}
+
+/* ============================
+   CHANGE PASSWORD MODAL INPUTS
+   ============================ */
+
+#modal-change-password input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #EAF1FF;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#modal-change-password input[type="password"]:focus {
+    border-color: #5E7CD6;
+    box-shadow: 0 0 6px rgba(94,124,214,0.5);
+    outline: none;
+}
+
+/* ============================
+   UNIVERSAL MODAL (.modal)
+   ============================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 2000;
+    display: none;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+}
+
+.modal .modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(10, 20, 40, 0.95);
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 0 25px rgba(94,124,214,0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================
+   MOBILE ADAPTIVE
+   ============================ */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px;
+    }
+
+    .container input[type="text"] {
+        width: 100%;
+        font-size: 18px;
+        padding: 12px 14px;
+        border-radius: 8px;
+    }
+
+    .container select {
+        width: 30%;
+        font-size: 18px;
+        padding: 12px 10px;
+        border-radius: 8px;
+    }
+
+    .add-btn {
+        font-size: 18px;
+        padding: 12px 18px;
+        border-radius: 8px;
+    }
+
+    .task-item {
+        padding: 12px;
+        font-size: 18px;
+    }
+
+    .delete-btn {
+        font-size: 20px;
+        padding: 10px;
+    }
+
+    li span,
+    li s,
+    .task-text {
+        max-width: 80%;
+    }
+
+    /* Профільна модалка — ближче до fullscreen */
+    #modal-profile {
+        width: 90%;
+        max-width: 90%;
+        padding: 18px 20px;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Універсальні модалки — адаптив */
+    .modal .modal-content {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        width: 90%;
+        max-width: 90%;
+        padding: 18px 20px;
+        border-radius: 10px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .close-btn {
+        top: 8px;
+        right: 10px;
+        transform: none;
+        font-size: 24px;
+    }
+
+    #modal-profile-edit input[type="text"],
+    #modal-profile-edit input[type="file"],
+    #modal-change-password input[type="password"] {
+        font-size: 16px;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    #modal-profile-edit button,
+    #modal-change-password button,
+    #modal-change-password input[type="submit"] {
+        font-size: 16px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 12px;
+        width: 100%;
+    }
+}
+
+
+/* FIX: White text in Change Password modal (PC + Mobile) */
+#modal-change-password h2,
+#modal-change-password p {
+    color: #EAF1FF !important;
+    text-shadow: 0 0 6px rgba(94,124,214,0.6);
+}
+
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 40px !important;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 20px;
+    color: #EAF1FF;
+    user-select: none;
+}
+
+.toggle-eye:hover {
+    color: #9BB4FF;
+}
+
+/* FINAL FIX: prevent input size jump when toggling password visibility */
+#modal-change-password input[type="password"],
+#modal-change-password input[type="text"] {
+    background: rgba(255,255,255,0.1) !important;
+    color: #EAF1FF !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+
+    padding: 12px !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+
+    height: 48px !important;        /* ключове */
+    box-sizing: border-box !important;
+}
+
+
