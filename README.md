@@ -132,9 +132,6 @@ Deployment to Render/Railway/VPS
 ### Index
 ![Index](screenshots/index.png)
 
-### Profile
-![Profile](screenshots/profile.png)
-
 ### Profile Modal
 ![Profile modal](screenshots/profile_modal.png)
 
