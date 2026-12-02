@@ -8,7 +8,7 @@ db = SQLAlchemy()
 def create_app():
     app = Flask(__name__)
 
-    from .routes.todo import todo_bp # отут буде підсвічуватись, бо тільки за такого запису при виклику функції у файлі run.py виконується код цієї функції
+    from .routes.todo import todo_bp
     app.register_blueprint(todo_bp)
 
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blueprints.db'
@@ -39,6 +39,8 @@ def create_app():
     from app.routes.profile import profile_bp
     app.register_blueprint(profile_bp)
 
+    from app.routes.api import api_bp
+    app.register_blueprint(api_bp)
 
     from app.models import task
 
