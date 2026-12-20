@@ -26,9 +26,34 @@ Jira: TD-4 — Create GET /api/tasks endpoint
 > Note (GET-03, GET-04): current behavior is a redirect to the HTML login page. Planned change: API should return `401 Unauthorized` with a JSON error instead. Update these cases when that is implemented.
 
 ---
+## POST /api/tasks
+
+Jira: TD-5 — Create POST /api/tasks endpoint
+
+| ID | Title | Preconditions | Steps | Expected result | Priority |
+|---|---|---|---|---|---|
+| POST-01 | Logged-in user creates a task with valid text | User A is logged in | 1. Send `POST /api/tasks` with A's session cookie, `Content-Type: application/json`, body `{"text": "Buy milk"}` | `201 CREATED`; body is a JSON object of the new task with `id`, `text` = "Buy milk", `done` = false | High |
+| POST-02 | Created task appears in the user's list | User A is logged in | 1. Create a task as in POST-01, save `id`<br>2. Send `GET /api/tasks` with A's cookie | GET `200 OK`; list contains the task with the saved `id` and the same `text` | High |
+| POST-03 | Two created tasks get different ids | User A is logged in | 1. Send POST with `{"text": "A"}`<br>2. Send POST with `{"text": "B"}` | Both `201 CREATED`; `id` values are different | High |
+| POST-04 | Task of user A is not visible to user B | Users A and B exist | 1. Create a task as user A, save `id`<br>2. Send `GET /api/tasks` with B's cookie | B's list does not contain the task with the saved `id` | High |
+| POST-05 | Request without session redirects to login | — | 1. Disable *Automatically follow redirects* in Postman Settings<br>2. Send `POST /api/tasks` with valid body, without the `Cookie` header | `302 Found`; `Location` points to the login page; task not created | High |
+| POST-06 | Request with invalid session cookie redirects to login | — | 1. Disable *Automatically follow redirects*<br>2. Send `POST /api/tasks` with a modified session cookie (one character changed / garbage value) | `302 Found` to the login page; task not created | High |
+| POST-07 | Empty text is rejected | User A is logged in | 1. Send POST with body `{"text": ""}` | `400 BAD REQUEST`; error message in body; task not created | High |
+| POST-08 | Whitespace-only text is rejected | User A is logged in | 1. Send POST with body `{"text": "   "}` | `400 BAD REQUEST`; task not created | Medium |
+| POST-09 | Missing `text` field is rejected | User A is logged in | 1. Send POST with body `{}` | `400 BAD REQUEST`; task not created | High |
+| POST-10 | Wrong type of `text` is rejected | User A is logged in | 1. Send POST with body `{"text": 123}` | `400 BAD REQUEST`; task not created | Medium |
+| POST-11 | Non-JSON body is rejected | User A is logged in | 1. Send POST with `Content-Type: text/plain`, body `Buy milk` | `415 UNSUPPORTED MEDIA TYPE`; task not created | High |
+| POST-12 | Response has JSON content type | User A is logged in | 1. Send a valid POST as in POST-01<br>2. Check response headers | `Content-Type: application/json` | Medium |
+| POST-13 | Non-object JSON body is rejected | User A is logged in | 1. Send POST with `Content-Type: application/json`, body `["Buy milk"]` | `400 BAD REQUEST`; error message in body; task not created | High |
+
+**Notes**
+- "Task not created" is verified with `GET /api/tasks`: the list doesn't change.
+- POST-05/06: for an API, `401` would be correct; current `302` is known behavior (separate ticket).
+---
 
 ## Run log
 
 | Date | Build / branch | Cases | Result | Notes |
 |---|---|---|---|---|
 | 2026-12-02 | feature/api-tasks (local, PyCharm) | GET-01 … GET-05 | 5/5 passed | Manual run in Postman |
+| 2026-12-20 | feature/api-tasks (local, PyCharm) | POST-01 … POST-13 | 13/13 passed | Manual run in Postman |
