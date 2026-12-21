@@ -49,7 +49,27 @@ Jira: TD-5 — Create POST /api/tasks endpoint
 **Notes**
 - "Task not created" is verified with `GET /api/tasks`: the list doesn't change.
 - POST-05/06: for an API, `401` would be correct; current `302` is known behavior (separate ticket).
+
 ---
+## DELETE /api/tasks/\<id\>
+
+Jira: TD-7 — Create DELETE /api/tasks endpoint
+
+| ID | Title | Preconditions | Steps | Expected result | Priority |
+|---|---|---|---|---|---|
+| DELETE-01 | User deletes own task | User A is logged in and has a task | 1. Send `DELETE /api/tasks/<id>` with A's session cookie and the `id` of A's task | `200 OK`; body is `{"info": "task has been deleted"}` | High |
+| DELETE-02 | Deleted task is removed from the database | User A is logged in and has a task | 1. Delete the task as in DELETE-01<br>2. Look up the task by `id` in the `tasks` table | No row with this `id` | High |
+| DELETE-03 | Repeated delete of the same task returns 404 | User A is logged in and has a task | 1. Delete the task as in DELETE-01<br>2. Send the same request again | First request: `200 OK`; second request: `404 NOT FOUND`, body is `{"error": "Not Found"}` | Medium |
+| DELETE-04 | Non-existent id returns 404 | User A is logged in; no task with id `99999` | 1. Send `DELETE /api/tasks/99999` with A's session cookie | `404 NOT FOUND`; body is `{"error": "Not Found"}` | High |
+| DELETE-05 | User cannot delete another user's task | User A is logged in; user B has a task | 1. Send `DELETE /api/tasks/<id>` with A's session cookie and the `id` of B's task<br>2. Look up the task by `id` in the `tasks` table | `404 NOT FOUND`; body is the same as in DELETE-04; B's task is still in the database | High |
+| DELETE-06 | Request without id is rejected | User A is logged in | 1. Send `DELETE /api/tasks` with A's session cookie | `405 METHOD NOT ALLOWED` | Medium |
+| DELETE-07 | Non-integer id returns 404 | User A is logged in | 1. Send `DELETE /api/tasks/abc` with A's session cookie | `404 NOT FOUND` | Medium |
+| DELETE-08 | Request without session redirects to login | User A has a task | 1. Disable *Automatically follow redirects* in Postman Settings<br>2. Send `DELETE /api/tasks/<id>` with the `id` of A's task, without the `Cookie` header | `302 Found`; `Location` points to the login page; task is still in the database | High |
+
+**Notes**
+- Database state is checked directly in the `tasks` table (DataGrip).
+- DELETE-06/07: the error comes from Flask routing, so the body is HTML, not JSON.
+- DELETE-08: for an API, `401` would be correct; current `302` is known behavior (separate ticket).
 
 ## Run log
 
@@ -57,3 +77,4 @@ Jira: TD-5 — Create POST /api/tasks endpoint
 |---|---|---|---|---|
 | 2026-12-02 | feature/api-tasks (local, PyCharm) | GET-01 … GET-05 | 5/5 passed | Manual run in Postman |
 | 2026-12-20 | feature/api-tasks (local, PyCharm) | POST-01 … POST-13 | 13/13 passed | Manual run in Postman |
+| 2026-12-21 | feature/api-tasks (local, PyCharm) | DELETE-01 … DELETE-08 | 8/8 passed | Manual run in Postman, DB checked in DataGrip |

@@ -38,3 +38,18 @@ def create_task():
     db.session.commit()
 
     return jsonify(task.to_dict()), 201
+
+
+@api_bp.route("/api/tasks/<int:task_id>", methods=["DELETE"])
+@login_required
+def delete_task(task_id):
+    user_id = current_user.id
+    task = Task.query.filter_by(id=task_id, user_id=user_id).first()
+
+    if task is None:
+        return jsonify({"error": "Not Found"}), 404
+
+    db.session.delete(task)
+    db.session.commit()
+
+    return jsonify({"info": "task has been deleted"}), 200
